@@ -20,7 +20,8 @@ export default function Square() {
 
       <TextInput value={width.toString()} onChangeText={(w) => setWidth(Number(w))} style={styles.textInput} placeholder="ความกว้าง" />
       <TextInput value={lenght.toString()} onChangeText={(l) => setLenght(Number(l))} style={styles.textInput} placeholder="ความยาว" />
-      <Button title="คำนวณ" />
+      <Button title="คำนวณ" onPress={() => setArea(width * lenght)}/>
+      <Text style={styles.mainTitle}>พื้นที่สี่เหลี่ยม = {area}</Text>
     </View>
   );
 }
