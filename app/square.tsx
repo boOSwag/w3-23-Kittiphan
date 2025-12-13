@@ -1,6 +1,14 @@
-import { Button, Text, View, StyleSheet, TextInput } from "react-native";
+import {
+  TouchableOpacity,
+  Text,
+  View,
+  StyleSheet,
+  TextInput,
+} from "react-native";
 import { useRouter } from "expo-router";
 import { useState } from "react";
+import { FontAwesome6 } from "@expo/vector-icons"
+
 export default function Square() {
   const router = useRouter();
 
@@ -10,18 +18,54 @@ export default function Square() {
   const [lenght, setLenght] = useState(0);
   const [area, setArea] = useState(0);
 
-  return (
-    <View style={styles.container}>
-      <Text style={styles.mainTitle}>คำนวณพื้นที่สี่เหลี่ยม</Text>
-      <Button
-        title="กลับหน้าแรก"
-        onPress={() => router.navigate("..")}
-      ></Button>
+  function calSquare() {
+    let result = width * lenght;
+    setArea(result);
+  }
 
-      <TextInput value={width.toString()} onChangeText={(w) => setWidth(Number(w))} style={styles.textInput} placeholder="ความกว้าง" />
-      <TextInput value={lenght.toString()} onChangeText={(l) => setLenght(Number(l))} style={styles.textInput} placeholder="ความยาว" />
-      <Button title="คำนวณ" onPress={() => setArea(width * lenght)}/>
-      <Text style={styles.mainTitle}>พื้นที่สี่เหลี่ยม = {area}</Text>
+  return (
+    <View style={styles.body}>
+      <View style={{flexDirection: "row", justifyContent: "space-between", width: "100%"}}>
+        <TouchableOpacity
+          style={styles.button2}
+          onPress={() => router.navigate("..")}
+        >
+          <FontAwesome6 name="chevron-left" size={20}/>
+          <Text style={styles.textButton}>กลับหน้าแรก</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.button2}
+          onPress={() => router.navigate("/page3")}
+        >
+          <Text style={styles.textButton}>ไปหน้า 3</Text>
+          <FontAwesome6 name="angle-right" size={20}/>
+        </TouchableOpacity>
+      </View>
+
+      <View style={styles.container}>
+        <Text style={styles.mainTitle}>คำนวณพื้นที่สี่เหลี่ยม</Text>
+
+        <Text style={styles.textResult}>
+          กว้าง {width} ซม. ยาว {lenght} ซม. พื้นที่คือ {area} ตร.ซม.
+        </Text>
+
+        <TextInput
+          value={width.toString()}
+          onChangeText={(w) => setWidth(Number(w))}
+          style={styles.textInput}
+          placeholder="ความกว้าง"
+        />
+        <TextInput
+          value={lenght.toString()}
+          onChangeText={(l) => setLenght(Number(l))}
+          style={styles.textInput}
+          placeholder="ความยาว"
+        />
+        <TouchableOpacity style={styles.button} onPress={() => calSquare()}>
+          <Text style={styles.textButton}>คำนวณ</Text>
+        </TouchableOpacity>
+      </View>
     </View>
   );
 }
@@ -29,20 +73,50 @@ export default function Square() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#cafcd7",
     justifyContent: "center",
     alignItems: "center",
     gap: 20,
+    width: "100%",
   },
   mainTitle: {
     fontSize: 30,
     fontWeight: "700",
   },
   textInput: {
-    backgroundColor: "#efdaf2",
+    backgroundColor: "#cafcd7",
     padding: 15,
     borderWidth: 1,
     width: "80%",
     borderRadius: 10,
+  },
+  textResult: {
+    fontSize: 23,
+    fontWeight: "500",
+  },
+  button: {
+    padding: 15,
+    backgroundColor: "#fcd9d7",
+    borderRadius: 15,
+    margin: 10
+  },
+  button2: {
+    flexDirection: "row",
+    padding: 15,
+    backgroundColor: "#fcd9d7",
+    borderRadius: 15,
+    margin: 10,
+    alignItems: "center",
+    gap: 10
+  },
+  textButton: {
+    fontSize: 20,
+    fontWeight: "700",
+  },
+  body: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "flex-start",
+    gap: 20,
+    width: "100%",
   },
 });

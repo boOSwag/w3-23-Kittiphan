@@ -1,28 +1,45 @@
-import { Button, Text, View, StyleSheet } from "react-native";
+import { TouchableOpacity, Text, View, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
+export default function App() {
+  const router = useRouter();
 
-export default function App(){
-
-    const router = useRouter()
-
-    return(
-        <View style={styles.container}>
-            <Text style={styles.mainTitle}>หน้าแรก</Text>
-            <Button title="ไปหน้า 2" onPress={() => router.navigate('/square')}/>
-        </View>
-    )
+  return (
+    <View style={styles.container}>
+      <Text style={styles.mainTitle}>โปรแกรมคำนวณ (หน้าแรก)</Text>
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => router.navigate("/square")}
+      >
+        <Text style={styles.textButton}>ไปหน้า 2 คำนวณพื้นที่สี่เหลี่ยม</Text>
+      </TouchableOpacity>
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => router.navigate("/page3")}
+      >
+        <Text style={styles.textButton}>ไปหน้า 3 คำนวณดอกเบี้ย</Text>
+      </TouchableOpacity>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
-    container:{
-        flex:1,
-        backgroundColor:"#cafcd7",
-        justifyContent:"center",
-        alignItems:"center"
-    },
-    mainTitle:{
-        fontSize:30,
-        fontWeight:"700",
-        
-    }
-})
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 20
+  },
+  mainTitle: {
+    fontSize: 30,
+    fontWeight: "700",
+  },
+  button: {
+    padding: 15,
+    backgroundColor: "#fcd9d7",
+    borderRadius: 15
+  },
+  textButton: {
+    fontSize: 25,
+    fontWeight: "700",
+  },
+});
