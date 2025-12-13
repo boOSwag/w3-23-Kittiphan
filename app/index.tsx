@@ -5,7 +5,7 @@ export default function App() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.mainTitle}>โปรแกรมคำนวณ (หน้าแรก)</Text>
+      <Text style={styles.mainTitle}>โปรแกรมคำนวณ</Text>
       <TouchableOpacity
         style={styles.button}
         onPress={() => router.navigate("/square")}
@@ -36,10 +36,11 @@ const styles = StyleSheet.create({
   button: {
     padding: 15,
     backgroundColor: "#fcd9d7",
-    borderRadius: 15
+    borderRadius: 15,
+    width: "70%",
   },
   textButton: {
-    fontSize: 25,
+    fontSize: 20,
     fontWeight: "700",
   },
 });

@@ -14,12 +14,15 @@ export default function Square() {
 
   // พท.สี่เหลี่ยม = กว้าง * ยาว
 
-  const [width, setWidth] = useState(0);
-  const [lenght, setLenght] = useState(0);
+  const [width, setWidth] = useState("");
+  const [lenght, setLenght] = useState("");
   const [area, setArea] = useState(0);
 
   function calSquare() {
-    let result = width * lenght;
+    const widthNum = Number(width);
+    const lenghtNum = Number(lenght);
+
+    let result = widthNum * lenghtNum;
     setArea(result);
   }
 
@@ -52,13 +55,13 @@ export default function Square() {
 
         <TextInput
           value={width.toString()}
-          onChangeText={(w) => setWidth(Number(w))}
+          onChangeText={setWidth}
           style={styles.textInput}
           placeholder="ความกว้าง"
         />
         <TextInput
           value={lenght.toString()}
-          onChangeText={(l) => setLenght(Number(l))}
+          onChangeText={setLenght}
           style={styles.textInput}
           placeholder="ความยาว"
         />
@@ -97,7 +100,7 @@ const styles = StyleSheet.create({
     padding: 15,
     backgroundColor: "#fcd9d7",
     borderRadius: 15,
-    margin: 10
+    margin: 10,
   },
   button2: {
     flexDirection: "row",
@@ -106,7 +109,9 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     margin: 10,
     alignItems: "center",
-    gap: 10
+    gap: 10,
+    width: "40%",
+    justifyContent: "center",
   },
   textButton: {
     fontSize: 20,

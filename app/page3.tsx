@@ -14,17 +14,21 @@ export default function Square() {
 
   // พท.สี่เหลี่ยม = กว้าง * ยาว
 
-    const [price, setPrice] = useState(0);
-    const [rate, setRate] = useState(0);
-    const [time, setTime] = useState(0);
-    const [interest, setInterest] = useState(0);
-    const [total, setTotal] = useState(0);
+  const [price, setPrice] = useState("");
+  const [rate, setRate] = useState("");
+  const [time, setTime] = useState("");
+  const [interest, setInterest] = useState(0);
+  const [total, setTotal] = useState(0);
 
-    function calIntersest() {
-        const i = price * rate * time;
-        setInterest(i);
-        setTotal(price+i)
-    }
+  function calIntersest() {
+    const p = parseFloat(price) || 0;
+    const r = parseFloat(rate) || 0;
+    const t = Number(time);
+
+    const i = p * r * t;
+    setInterest(i);
+    setTotal(p + i);
+  }
 
   return (
     <View style={styles.body}>
@@ -42,36 +46,32 @@ export default function Square() {
           <FontAwesome6 name="chevron-left" size={20} />
           <Text style={styles.textButton}>กลับหน้าแรก</Text>
         </TouchableOpacity>
-
       </View>
 
       <View style={styles.container}>
-        <Text style={styles.mainTitle}>คำนวณดอกเบี้ย</Text>
 
+        <Text style={styles.mainTitle}>คำนวณดอกเบี้ย</Text>
         <Text style={styles.textResult}>
-          เงินต้น {price} บาท{"\n"}
+          เงินต้น {price || 0} บาท{"\n"}
           ดอกเบี้ย {interest} บาท{"\n"}
           ยอดรวม {total} บาท
         </Text>
-        
-        <Text style={{marginRight: 250}}>กรอกเงินต้น</Text>
+
         <TextInput
-          value={price.toString()}
-          onChangeText={(p) => setPrice(Number(p))}
+          value={price}
+          onChangeText={setPrice}
           style={styles.textInput}
           placeholder="เงินต้น (บาท)"
         />
-        <Text style={{marginRight: 240}}>อัตราดอกเบี้ย</Text>
         <TextInput
-          value={rate.toString()}
-          onChangeText={(r) => setRate(parseFloat(r) || 0)}
+          value={rate}
+          onChangeText={setRate}
           style={styles.textInput}
           placeholder="อัตราดอกเบี้ย"
         />
-        <Text style={{marginRight: 265}}>ระยะเวลา</Text>
         <TextInput
-          value={time.toString()}
-          onChangeText={(t) => setTime(Number(t))}
+          value={time}
+          onChangeText={setTime}
           style={styles.textInput}
           placeholder="ระยะเวลา (ปี)"
         />
@@ -111,7 +111,6 @@ const styles = StyleSheet.create({
     backgroundColor: "#fcd9d7",
     borderRadius: 15,
     margin: 10,
-    
   },
   button2: {
     flexDirection: "row",
@@ -121,6 +120,8 @@ const styles = StyleSheet.create({
     margin: 10,
     alignItems: "center",
     gap: 10,
+    width: "40%",
+    justifyContent: "center",
   },
   textButton: {
     fontSize: 20,
@@ -131,6 +132,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "flex-start",
     gap: 20,
-    width: "100%"
+    width: "100%",
   },
 });
