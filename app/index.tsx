@@ -10,13 +10,13 @@ export default function App() {
         style={styles.button}
         onPress={() => router.navigate("/square")}
       >
-        <Text style={styles.textButton}>ไปหน้า 2 คำนวณพื้นที่สี่เหลี่ยม</Text>
+        <Text style={styles.textButton}>คำนวณพื้นที่สี่เหลี่ยม</Text>
       </TouchableOpacity>
       <TouchableOpacity
         style={styles.button}
         onPress={() => router.navigate("/page3")}
       >
-        <Text style={styles.textButton}>ไปหน้า 3 คำนวณดอกเบี้ย</Text>
+        <Text style={styles.textButton}>คำนวณปริมาตรทรงกระบอก</Text>
       </TouchableOpacity>
     </View>
   );
@@ -42,5 +42,6 @@ const styles = StyleSheet.create({
   textButton: {
     fontSize: 20,
     fontWeight: "700",
+    textAlign: "center",
   },
 });

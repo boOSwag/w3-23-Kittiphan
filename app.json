@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "w3-35-Settawut",
-    "slug": "w3-35-Settawut",
+    "name": "w3-39-Teethad",
+    "slug": "w3-39-Teethad",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "w335settawut",
+    "scheme": "w342krittin",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {

@@ -9,25 +9,23 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { FontAwesome6 } from "@expo/vector-icons";
 
-export default function Square() {
+export default function CylinderVolume() {
   const router = useRouter();
 
-  // พท.สี่เหลี่ยม = กว้าง * ยาว
+  // ตัวแปรที่รับค่าจากผู้ใช้
+  const [radius, setRadius] = useState(""); 
+  const [height, setHeight] = useState("");
+  const [volume, setVolume] = useState(""); 
 
-  const [price, setPrice] = useState("");
-  const [rate, setRate] = useState("");
-  const [time, setTime] = useState("");
-  const [interest, setInterest] = useState(0);
-  const [total, setTotal] = useState(0);
+  function calVolume() {
+    const r = parseFloat(radius) || 0;
+    const h = parseFloat(height) || 0;
 
-  function calIntersest() {
-    const p = parseFloat(price) || 0;
-    const r = parseFloat(rate) || 0;
-    const t = Number(time);
+    // สูตร π × r² × h
+    const result = Math.PI * r * r * h;
 
-    const i = p * r * t;
-    setInterest(i);
-    setTotal(p + i);
+    // ปัดทศนิยม 2 ตำแหน่ง
+    setVolume(result.toFixed(2));
   }
 
   return (
@@ -49,33 +47,34 @@ export default function Square() {
       </View>
 
       <View style={styles.container}>
+        <Text style={styles.mainTitle}>ปริมาตรทรงกระบอก</Text>
 
-        <Text style={styles.mainTitle}>คำนวณดอกเบี้ย</Text>
+        {/* แสดงผลลัพธ์ */}
         <Text style={styles.textResult}>
-          เงินต้น {price || 0} บาท{"\n"}
-          ดอกเบี้ย {interest} บาท{"\n"}
-          ยอดรวม {total} บาท
+          รัศมี {radius || 0} หน่วย{"\n"}
+          ความสูง {height || 0} หน่วย{"\n"}
+          ปริมาตร = {volume} ลูกบาศก์หน่วย
         </Text>
 
+        {/* กรอกรัศมี */}
         <TextInput
-          value={price}
-          onChangeText={setPrice}
+          value={radius}
+          onChangeText={setRadius}
+          keyboardType="numeric"
           style={styles.textInput}
-          placeholder="เงินต้น (บาท)"
+          placeholder="กรอกรัศมี"
         />
+
+        {/* กรอกความสูง */}
         <TextInput
-          value={rate}
-          onChangeText={setRate}
+          value={height}
+          onChangeText={setHeight}
+          keyboardType="numeric"
           style={styles.textInput}
-          placeholder="อัตราดอกเบี้ย"
+          placeholder="กรอกความสูง"
         />
-        <TextInput
-          value={time}
-          onChangeText={setTime}
-          style={styles.textInput}
-          placeholder="ระยะเวลา (ปี)"
-        />
-        <TouchableOpacity style={styles.button} onPress={() => calIntersest()}>
+
+        <TouchableOpacity style={styles.button} onPress={calVolume}>
           <Text style={styles.textButton}>คำนวณ</Text>
         </TouchableOpacity>
       </View>
@@ -92,8 +91,9 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   mainTitle: {
-    fontSize: 30,
+    fontSize: 24,
     fontWeight: "700",
+    textAlign: "center",
   },
   textInput: {
     backgroundColor: "#cafcd7",
@@ -105,12 +105,16 @@ const styles = StyleSheet.create({
   textResult: {
     fontSize: 23,
     fontWeight: "500",
+    textAlign: "center",
+    lineHeight: 35,
   },
   button: {
     padding: 15,
     backgroundColor: "#fcd9d7",
     borderRadius: 15,
     margin: 10,
+    width: "40%",
+    alignItems: "center",
   },
   button2: {
     flexDirection: "row",
