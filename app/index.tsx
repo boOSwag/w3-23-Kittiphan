@@ -16,7 +16,7 @@ export default function App() {
         style={styles.button}
         onPress={() => router.navigate("/page3")}
       >
-        <Text style={styles.textButton}>คำนวณปริมาตรทรงกระบอก</Text>
+        <Text style={styles.textButton}>คำนวณกิโลกรัมเป็นปอนด์</Text>
       </TouchableOpacity>
     </View>
   );

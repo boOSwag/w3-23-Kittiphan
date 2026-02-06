@@ -9,23 +9,21 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { FontAwesome6 } from "@expo/vector-icons";
 
-export default function CylinderVolume() {
+export default function KgToPound() {
   const router = useRouter();
 
-  // ตัวแปรที่รับค่าจากผู้ใช้
-  const [radius, setRadius] = useState(""); 
-  const [height, setHeight] = useState("");
-  const [volume, setVolume] = useState(""); 
+  // รับค่ากิโลกรัม
+  const [kg, setKg] = useState("");
+  const [lb, setLb] = useState("");
 
-  function calVolume() {
-    const r = parseFloat(radius) || 0;
-    const h = parseFloat(height) || 0;
+  function calPound() {
+    const kgValue = parseFloat(kg) || 0;
 
-    // สูตร π × r² × h
-    const result = Math.PI * r * r * h;
+    // สูตร กิโลกรัม → ปอนด์
+    const result = kgValue / 0.4536;
 
     // ปัดทศนิยม 2 ตำแหน่ง
-    setVolume(result.toFixed(2));
+    setLb(result.toFixed(2));
   }
 
   return (
@@ -47,34 +45,24 @@ export default function CylinderVolume() {
       </View>
 
       <View style={styles.container}>
-        <Text style={styles.mainTitle}>ปริมาตรทรงกระบอก</Text>
+        <Text style={styles.mainTitle}>แปลงกิโลกรัมเป็นปอนด์</Text>
 
         {/* แสดงผลลัพธ์ */}
         <Text style={styles.textResult}>
-          รัศมี {radius || 0} หน่วย{"\n"}
-          ความสูง {height || 0} หน่วย{"\n"}
-          ปริมาตร = {volume} ลูกบาศก์หน่วย
+          {kg || 0} กิโลกรัม {"\n"}
+          = {lb || 0} ปอนด์
         </Text>
 
-        {/* กรอกรัศมี */}
+        {/* กรอกกิโลกรัม */}
         <TextInput
-          value={radius}
-          onChangeText={setRadius}
+          value={kg}
+          onChangeText={setKg}
           keyboardType="numeric"
           style={styles.textInput}
-          placeholder="กรอกรัศมี"
+          placeholder="กรอกน้ำหนัก (กิโลกรัม)"
         />
 
-        {/* กรอกความสูง */}
-        <TextInput
-          value={height}
-          onChangeText={setHeight}
-          keyboardType="numeric"
-          style={styles.textInput}
-          placeholder="กรอกความสูง"
-        />
-
-        <TouchableOpacity style={styles.button} onPress={calVolume}>
+        <TouchableOpacity style={styles.button} onPress={calPound}>
           <Text style={styles.textButton}>คำนวณ</Text>
         </TouchableOpacity>
       </View>
